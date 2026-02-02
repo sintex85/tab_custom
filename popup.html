@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Customizer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 Tab Customizer</h1>
+    
+    <div class="section">
+      <label for="tabName">Nombre de la pestaña</label>
+      <input type="text" id="tabName" placeholder="Escribe el nuevo nombre...">
+    </div>
+
+    <div class="section">
+      <label class="checkbox-label">
+        <input type="checkbox" id="changeIcon" checked>
+        <span class="checkmark"></span>
+        Cambiar icono de la pestaña
+      </label>
+    </div>
+
+    <div class="section icon-options" id="iconOptions">
+      <label for="tabColor">Color del icono</label>
+      <div class="color-picker-container">
+        <input type="color" id="tabColor" value="#6366f1">
+        <span id="colorValue">#6366f1</span>
+      </div>
+    </div>
+
+    <div class="section icon-options" id="presetColors">
+      <label>Colores predefinidos</label>
+      <div class="preset-colors">
+        <button class="color-btn" data-color="#ef4444" style="background: #ef4444;" title="Rojo"></button>
+        <button class="color-btn" data-color="#f97316" style="background: #f97316;" title="Naranja"></button>
+        <button class="color-btn" data-color="#eab308" style="background: #eab308;" title="Amarillo"></button>
+        <button class="color-btn" data-color="#22c55e" style="background: #22c55e;" title="Verde"></button>
+        <button class="color-btn" data-color="#06b6d4" style="background: #06b6d4;" title="Cyan"></button>
+        <button class="color-btn" data-color="#3b82f6" style="background: #3b82f6;" title="Azul"></button>
+        <button class="color-btn" data-color="#8b5cf6" style="background: #8b5cf6;" title="Violeta"></button>
+        <button class="color-btn" data-color="#ec4899" style="background: #ec4899;" title="Rosa"></button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="applyBtn" class="btn btn-primary">Aplicar cambios</button>
+      <button id="resetBtn" class="btn btn-secondary">Restaurar original</button>
+    </div>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

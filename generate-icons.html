@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Generador de Iconos - Tab Customizer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #1e1e2e;
+      color: #fff;
+    }
+    h1 { text-align: center; }
+    .icon-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+    .icon-box {
+      text-align: center;
+    }
+    canvas {
+      border: 2px solid #3d3d5c;
+      border-radius: 8px;
+    }
+    a {
+      display: block;
+      margin-top: 10px;
+      color: #6366f1;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .instructions {
+      background: #2a2a3e;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 30px;
+    }
+    .instructions ol {
+      padding-left: 20px;
+    }
+    .instructions li {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 Generador de Iconos</h1>
+  <p style="text-align: center;">Haz clic derecho en cada imagen y selecciona "Guardar imagen como..." para guardarla en la carpeta <code>icons/</code></p>
+  
+  <div class="icon-container">
+    <div class="icon-box">
+      <canvas id="icon16" width="16" height="16"></canvas>
+      <a href="#" id="download16">icon16.png</a>
+    </div>
+    <div class="icon-box">
+      <canvas id="icon48" width="48" height="48"></canvas>
+      <a href="#" id="download48">icon48.png</a>
+    </div>
+    <div class="icon-box">
+      <canvas id="icon128" width="128" height="128"></canvas>
+      <a href="#" id="download128">icon128.png</a>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <h3>Instrucciones:</h3>
+    <ol>
+      <li>Descarga los 3 iconos haciendo clic en los enlaces de arriba</li>
+      <li>Guárdalos en la carpeta <code>icons/</code> de la extensión</li>
+      <li>Los nombres deben ser: <code>icon16.png</code>, <code>icon48.png</code>, <code>icon128.png</code></li>
+    </ol>
+  </div>
+
+  <script>
+    function drawIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      
+      // Fondo con gradiente
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#6366f1');
+      gradient.addColorStop(1, '#8b5cf6');
+      
+      // Círculo principal
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size/2 - 1, 0, 2 * Math.PI);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+      
+      // Letra "T" en el centro
+      ctx.fillStyle = '#fff';
+      ctx.font = `bold ${size * 0.5}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('T', size/2, size/2 + size * 0.05);
+      
+      // Crear enlace de descarga
+      const link = document.getElementById('download' + size);
+      link.href = canvas.toDataURL('image/png');
+      link.download = 'icon' + size + '.png';
+    }
+    
+    drawIcon('icon16', 16);
+    drawIcon('icon48', 48);
+    drawIcon('icon128', 128);
+  </script>
+</body>
+</html>
